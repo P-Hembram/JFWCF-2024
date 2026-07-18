@@ -252,7 +252,7 @@
     let attemptedCount = 0;    // कुल कितने सवालों का उत्तर यूजर ने दे दिया है
     
     // लोकल स्टोरेज से पुराने उत्तरों को लोड करना
-    let savedAnswers = JSON.parse(localStorage.getItem("quizAnswers")) || {};
+    let savedAnswers = JSON.parse(localStorage.getItem("se_quizAnswers")) || {};
 
     const quizContainer = document.getElementById("quiz-container");
     const scoreDisplay = document.getElementById("score-display");
@@ -359,7 +359,7 @@
         
         // लोकल स्टोरेज में सेव करें
         savedAnswers[globalIndex] = selectedIdx;
-        localStorage.setItem("quizAnswers", JSON.stringify(savedAnswers));
+        localStorage.setItem("se_quizAnswers", JSON.stringify(savedAnswers));
         localStorage.setItem("quizScore", score);
         localStorage.setItem("quizAttempted", attemptedCount);
 
@@ -402,7 +402,7 @@
     // लोकल स्टोरेज क्लियर (डेटा डिलीट) करने का फंक्शन
     clearStorageBtn.addEventListener("click", () => {
         if(confirm("क्या आप अपना सारा क्विज़ डेटा और स्कोर डिलीट करना चाहते हैं?")) {
-            localStorage.removeItem("quizAnswers");
+            localStorage.removeItem("se_quizAnswers");
             localStorage.removeItem("quizScore");
             localStorage.removeItem("quizAttempted");
             location.reload(); // पेज रिफ्रेश करके शुरुआत से लोड करें
